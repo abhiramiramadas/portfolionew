@@ -290,6 +290,32 @@ export function ContactContent() {
   )
 }
 
+export function BlogContent() {
+  return (
+    <div className="h-full min-h-[400px] bg-white flex flex-col">
+      <div className="px-4 py-2 border-b border-gray-200 bg-[#ece9d8] flex items-center justify-between gap-3">
+        <div>
+          <h1 className="text-sm font-semibold text-gray-800">Blog</h1>
+          <p className="text-xs text-gray-500">Writing, notes, and project learnings</p>
+        </div>
+        <a
+          href="/blog/index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 px-3 py-1.5 bg-gray-800 text-white rounded-md hover:bg-gray-700 transition-colors text-xs font-medium"
+        >
+          Open full page
+        </a>
+      </div>
+      <iframe
+        src="/blog/index.html"
+        title="Abhirami Ramadas blog"
+        className="w-full flex-1 border-0 bg-white"
+      />
+    </div>
+  )
+}
+
 export function HomeContent() {
   return (
     <div className="p-6 font-sans text-center bg-white">

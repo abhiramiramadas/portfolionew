@@ -17,6 +17,7 @@ import {
   SkillsContent,
   ResumeContent,
   ContactContent,
+  BlogContent,
 } from '@/components/WindowContents'
 
 const portfolioItems = [
@@ -28,6 +29,7 @@ const portfolioItems = [
   { name: 'Skills', icon: '/img-6.png' },
   { name: 'Resume', icon: '/img-7.png' },
   { name: 'Contact', icon: '/img-8.png' },
+  { name: 'Blog', icon: '/img-9.png' },
 ]
 
 type WindowState = {
@@ -40,12 +42,17 @@ function generateInitialPositions() {
   const positions: Record<string, { x: number; y: number }> = {}
   const startX = 20
   const startY = 20
+  const iconWidth = 110
   const iconHeight = 90
+  const iconsPerColumn = 6
 
   portfolioItems.forEach((item, index) => {
+    const column = Math.floor(index / iconsPerColumn)
+    const row = index % iconsPerColumn
+
     positions[item.name] = {
-      x: startX,
-      y: startY + index * iconHeight,
+      x: startX + column * iconWidth,
+      y: startY + row * iconHeight,
     }
   })
   return positions
@@ -61,6 +68,7 @@ function getWindowContent(name: string) {
     case 'Skills': return <SkillsContent />
     case 'Resume': return <ResumeContent />
     case 'Contact': return <ContactContent />
+    case 'Blog': return <BlogContent />
     default: return null
   }
 }
