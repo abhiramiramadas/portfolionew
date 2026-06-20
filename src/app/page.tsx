@@ -30,6 +30,7 @@ const portfolioItems = [
   { name: 'Resume', icon: '/img-7.png' },
   { name: 'Contact', icon: '/img-8.png' },
   { name: 'Blog', icon: '/img-9.png' },
+  { name: 'Shelf', icon: '/img-10.png' },
 ]
 
 type WindowState = {
@@ -69,6 +70,9 @@ function getWindowContent(name: string) {
     case 'Resume': return <ResumeContent />
     case 'Contact': return <ContactContent />
     case 'Blog': return <BlogContent />
+    case 'Shelf': return (
+  <iframe src="/abhis_shelf.html" style={{ width: '100%', height: '500px', border: 'none' }} title="Abhi's Shelf" />
+)
     default: return null
   }
 }
