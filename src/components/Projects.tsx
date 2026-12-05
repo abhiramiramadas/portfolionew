@@ -101,8 +101,9 @@ export const featured: Featured[] = [
       'In-page editor with ?edit mode',
       'No build step at all',
     ],
+    live: 'https://abbyobservations.netlify.app/',
     repo: `${GH}/observations`,
-    preview: 'none',
+    preview: 'iframe',
   },
 ]
 
