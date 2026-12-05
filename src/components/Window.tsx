@@ -29,12 +29,22 @@ export function Window({
   onFocus,
 }: WindowProps) {
   const [position, setPosition] = useState(initialPosition)
-  const [size, setSize] = useState({ width: 600, height: 450 })
+  const [size, setSize] = useState({ width: 720, height: 500 })
   const [, setIsDragging] = useState(false)
   const [isMaximized, setIsMaximized] = useState(false)
-  const [prevState, setPrevState] = useState({ position: initialPosition, size: { width: 600, height: 450 } })
+  const [prevState, setPrevState] = useState({ position: initialPosition, size: { width: 720, height: 500 } })
   const windowRef = useRef<HTMLDivElement>(null)
   const dragOffset = useRef({ x: 0, y: 0 })
+
+  // On small screens, open windows full-screen so content is readable
+  useEffect(() => {
+    if (isOpen && typeof window !== 'undefined' && window.innerWidth < 768) {
+      // leave room for the marquee (top) and taskbar (bottom)
+      setPosition({ x: 0, y: 36 })
+      setSize({ width: window.innerWidth, height: window.innerHeight - 72 })
+      setIsMaximized(true)
+    }
+  }, [isOpen])
 
   useEffect(() => {
     if (isOpen && !isMinimized) {
@@ -82,7 +92,7 @@ export function Window({
     } else {
       setPrevState({ position, size })
       setPosition({ x: 0, y: 0 })
-      setSize({ width: window.innerWidth, height: window.innerHeight - 30 })
+      setSize({ width: window.innerWidth, height: window.innerHeight - 36 })
       setIsMaximized(true)
     }
   }

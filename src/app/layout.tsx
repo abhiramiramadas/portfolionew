@@ -10,8 +10,16 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://abhiramiramadas-portfolio.vercel.app"),
   title: "Abhirami Ramadas | Portfolio",
-  description: "Full Stack Developer Portfolio - Windows XP Style",
+  description:
+    "Abhirami Ramadas: final-year IT engineering student and builder. Projects include Attention Atlas (a Transformer from scratch), depscope, The Daily Abby and The Observatory.",
+  openGraph: {
+    title: "Abhirami Ramadas | Portfolio",
+    description: "Things I've built, things I'm investigating. A Windows XP desktop you can explore.",
+    url: "/",
+    images: ["/profile.jpg"],
+  },
   icons: {
     icon: '/favicon.ico',
   },

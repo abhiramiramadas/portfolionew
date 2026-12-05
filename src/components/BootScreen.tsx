@@ -1,7 +1,6 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import Image from 'next/image'
 
 interface BootScreenProps {
   onComplete: () => void
@@ -11,6 +10,14 @@ export function BootScreen({ onComplete }: BootScreenProps) {
   const [fadeOut, setFadeOut] = useState(false)
 
   useEffect(() => {
+    // Skip the boot animation if it already played this session
+    try {
+      if (sessionStorage.getItem('booted')) {
+        onComplete()
+        return
+      }
+    } catch {}
+
     // Fade out after 3 seconds
     const fadeTimer = setTimeout(() => {
       setFadeOut(true)
@@ -29,7 +36,9 @@ export function BootScreen({ onComplete }: BootScreenProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-[99999] flex flex-col items-center justify-center transition-opacity duration-700 ${fadeOut ? 'opacity-0' : 'opacity-100'} overflow-hidden`}
+      onClick={onComplete}
+      title="Click to skip"
+      className={`fixed inset-0 z-[99999] cursor-pointer flex flex-col items-center justify-center transition-opacity duration-700 ${fadeOut ? 'opacity-0' : 'opacity-100'} overflow-hidden`}
       style={{
         background: '#000000',
       }}

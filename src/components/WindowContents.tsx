@@ -14,15 +14,17 @@ export function AboutContent() {
         </div>
         <div>
           <h1 className="text-xl font-semibold text-gray-800 mb-1">Abhirami Ramadas</h1>
-          <p className="text-gray-500 text-sm">IT Engineering Student • Developer • ML Enthusiast</p>
+          <p className="text-gray-500 text-sm">Final-year IT Engineering Student • SAP HCM Intern at EY • Builder &amp; Writer</p>
         </div>
       </div>
       <div className="space-y-4">
         <div>
           <h2 className="font-medium text-gray-700 mb-2 text-sm uppercase tracking-wide">About</h2>
           <p className="text-gray-600 leading-relaxed text-sm">
-            Passionate IT engineering student with a strong interest in software development and machine learning. 
-            I enjoy solving complex problems and building innovative solutions that make an impact.
+            I&apos;m a final-year IT engineering student in Trivandrum who builds things to understand them: a Transformer
+            from scratch to see what attention actually learns, a dependency auditor to see what a project really uses,
+            a newspaper that assembles itself every morning. I also keep a public research log, The Observatory, and
+            write personal essays on Substack and LessWrong.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4 text-sm pt-2 border-t border-gray-100">
@@ -102,6 +104,18 @@ export function ExperienceContent() {
         <div className="p-4 border border-gray-200 rounded-lg">
           <div className="flex justify-between items-start mb-3">
             <div>
+              <h2 className="font-medium text-gray-800">SAP HCM Consultant Intern</h2>
+              <p className="text-gray-500 text-sm">EY, Trivandrum</p>
+            </div>
+            <span className="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded">Current</span>
+          </div>
+          <ul className="text-gray-600 space-y-2 text-sm">
+            <li>• Working on SAP Human Capital Management as part of EY&apos;s consulting practice</li>
+          </ul>
+        </div>
+        <div className="p-4 border border-gray-200 rounded-lg">
+          <div className="flex justify-between items-start mb-3">
+            <div>
               <h2 className="font-medium text-gray-800">Mentor</h2>
               <a href="https://insightforinnovation.in/" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline text-sm">
                 Insight For Innovation
@@ -114,40 +128,6 @@ export function ExperienceContent() {
             <li>• Supporting initiatives for underprivileged children through interactive learning</li>
           </ul>
         </div>
-      </div>
-    </div>
-  )
-}
-
-export function ProjectsContent() {
-  const projects = [
-    { name: 'Cluck-o-Clock', link: 'https://v0-cluckoclock.vercel.app/', desc: 'Fun alarm app' },
-    { name: 'Droplet', link: 'https://amazing-alfajores-61b61e.netlify.app/', desc: 'Water tracker' },
-    { name: 'Tic-Tac-Toe', link: 'https://roaring-blini-15df9c.netlify.app/', desc: 'Classic game' },
-    { name: 'Flappy-Bird', link: 'https://abhiramiramadas.github.io/flappy-bird/', desc: 'Browser game' },
-    { name: 'Burn-hive', link: '', desc: 'Fitness app' },
-    { name: 'Weatherella', link: 'https://github.com/abhiramiramadas/weatherella', desc: 'Weather app' },
-  ]
-
-  return (
-    <div className="p-6 font-sans overflow-y-auto max-h-[400px] bg-white">
-      <h1 className="text-xl font-semibold text-gray-800 mb-4">Projects</h1>
-      <div className="grid grid-cols-2 gap-3">
-        {projects.map((project) => (
-          <a 
-            key={project.name} 
-            href={project.link || '#'} 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="p-4 border border-gray-200 rounded-lg hover:border-gray-300 hover:bg-gray-50 transition-all"
-          >
-            <h2 className="font-medium text-gray-800">{project.name}</h2>
-            <p className="text-gray-500 text-xs mt-1">{project.desc}</p>
-            {project.link && (
-              <p className="text-blue-600 text-xs mt-2 hover:underline">View Project →</p>
-            )}
-          </a>
-        ))}
       </div>
     </div>
   )
@@ -327,7 +307,7 @@ export function HomeContent() {
         Hi, I am <span className="font-medium">Abhirami Ramadas</span>
       </p>
       <p className="text-gray-500 mb-6 text-sm">
-        IT Engineering Student passionate about building things for the web.
+        I build tools to understand things, then write about what I find.
       </p>
       
       <div className="flex justify-center gap-3 mb-6">
@@ -346,7 +326,7 @@ export function HomeContent() {
       </div>
 
       <p className="text-gray-500 text-sm">
-        Double-click icons to explore my portfolio
+        Double-click icons to explore. Start with <span className="font-medium">Projects</span>.
       </p>
     </div>
   )

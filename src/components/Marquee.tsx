@@ -1,7 +1,7 @@
 'use client'
 
 export function Marquee() {
-  const text = "welcome to abhirami's portfolio ✦ software developer & creative technologist ✦ building cool stuff with code ✦ "
+  const text = "welcome to abhirami's desktop ✦ new: attention atlas — a transformer from scratch ✦ depscope — node dependency cleanup ✦ the daily abby — a newspaper that prints itself ✦ the observatory — what i'm investigating ✦ "
   
   // Repeat the text enough times to create seamless scrolling
   const repeatedText = text.repeat(10)

@@ -13,12 +13,12 @@ import {
   AboutContent,
   EducationContent,
   ExperienceContent,
-  ProjectsContent,
   SkillsContent,
   ResumeContent,
   ContactContent,
   BlogContent,
 } from '@/components/WindowContents'
+import { ProjectsContent } from '@/components/Projects'
 
 const portfolioItems = [
   { name: 'Home', icon: '/img-1.png' },
@@ -177,7 +177,14 @@ export default function Home() {
 
   // Boot screen
   if (isBooting) {
-    return <BootScreen onComplete={() => setIsBooting(false)} />
+    return (
+      <BootScreen
+        onComplete={() => {
+          try { sessionStorage.setItem('booted', '1') } catch {}
+          setIsBooting(false)
+        }}
+      />
+    )
   }
 
   return (
