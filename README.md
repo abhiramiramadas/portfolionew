@@ -24,3 +24,9 @@ Open http://localhost:3000.
 Projects live in `src/components/Projects.tsx`: add an entry to `featured` to put a new one on the desktop.
 
 Built with Next.js, React and Tailwind CSS.
+
+## What I learned
+
+**Drive the layout from a list.** Projects aren't hand-placed: they're entries in a `featured` array, and React components turn each one into a desktop icon and window. Adding a project means adding one entry. This was also my first build-step project (Next.js), unlike my plain-HTML sites.
+
+More on [View Source](https://abhiramiramadas.github.io/view-source/projects/portfolionew.html), where I explain the tech behind my projects in plain words.
