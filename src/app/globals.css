@@ -384,3 +384,8 @@ button, a, [role="button"] {
 .bezel-brand { position: fixed; bottom: 34px; left: 50%; transform: translateX(-50%); font: 600 12px monospace; letter-spacing: .3em; color: #8a7c5e; z-index: 3; }
 .bezel-led { position: fixed; bottom: 38px; right: 96px; width: 9px; height: 9px; border-radius: 50%; background: #5cff7a; box-shadow: 0 0 8px #5cff7a; z-index: 3; }
 .bezel-note { position: fixed; z-index: 4; font-family: cursive; box-shadow: 0 4px 10px rgba(0,0,0,.25); padding: 10px 12px; line-height: 1.25; }
+
+/* dust floating in the lamp light */
+@keyframes dust { 0% { transform: translate(0,0); opacity: 0 } 20% { opacity: .6 } 80% { opacity: .5 } 100% { transform: translate(14px,-46px); opacity: 0 } }
+.dust { animation: dust 7s ease-in-out infinite; transform-box: fill-box; }
+@media (prefers-reduced-motion: reduce) { .dust, .twinkle, .steam, .tail { animation: none !important } }
