@@ -39,7 +39,7 @@ export function Room({ onEnter, onSkip }: { onEnter: () => void; onSkip: () => v
   const screen = useRef<SVGRectElement>(null)
   const [zoom, setZoom] = useState<{ s: number; ox: number; oy: number } | null>(null)
   const [hover, setHover] = useState(false)
-  const [par, setPar] = useState({ x: 0, y: 0 })
+  const root = useRef<HTMLDivElement>(null)
   const raf = useRef(0)
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export function Room({ onEnter, onSkip }: { onEnter: () => void; onSkip: () => v
     const m = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return
       cancelAnimationFrame(raf.current)
-      raf.current = requestAnimationFrame(() => setPar({ x: e.clientX / window.innerWidth - 0.5, y: e.clientY / window.innerHeight - 0.5 }))
+      raf.current = requestAnimationFrame(() => { const el = root.current; if (!el) return; el.style.setProperty('--px', String(e.clientX / window.innerWidth - 0.5)); el.style.setProperty('--py', String(e.clientY / window.innerHeight - 0.5)) })
     }
     window.addEventListener('keydown', k)
     window.addEventListener('pointermove', m)
@@ -64,10 +64,10 @@ export function Room({ onEnter, onSkip }: { onEnter: () => void; onSkip: () => v
   }
 
   // how far each layer drifts with the mouse (back moves least)
-  const L = (depth: number) => ({ transform: `translate(${-par.x * depth}px, ${-par.y * depth * 0.6}px)`, transition: 'transform .6s cubic-bezier(.2,.7,.2,1)' })
+  const L = (depth: number) => ({ transform: `translate(calc(var(--px, 0) * ${-depth}px), calc(var(--py, 0) * ${-depth * 0.6}px))`, transition: 'transform .6s cubic-bezier(.2,.7,.2,1)' })
 
   return (
-    <div className="fixed inset-0 overflow-hidden bg-[#120b08] select-none">
+    <div ref={root} className="fixed inset-0 overflow-hidden bg-[#120b08] select-none">
       <div
         className="absolute inset-0"
         style={{
@@ -225,8 +225,8 @@ export function Room({ onEnter, onSkip }: { onEnter: () => void; onSkip: () => v
             <path d="M398 500 Q434 470 486 480" stroke="#6fb08a" strokeWidth="3" fill="none" opacity=".6" />
             <ellipse cx="447" cy="522" rx="47" ry="9" fill="#fff0c8" />
 
-            {/* headphones */}
-            <g transform="translate(560 640)"><ellipse cx="40" cy="36" rx="54" ry="9" fill="#000" opacity=".35" filter="url(#blur2)" /><path d="M10 30 Q40 -12 72 30" stroke="#1b1b1f" strokeWidth="7" fill="none" /><ellipse cx="12" cy="30" rx="13" ry="10" fill="#26262c" /><ellipse cx="70" cy="30" rx="13" ry="10" fill="#26262c" /><ellipse cx="12" cy="28" rx="7" ry="5" fill="#ff8a7a" opacity=".6" /></g>
+            {/* headphones lying flat */}
+            <g transform="translate(548 628)"><ellipse cx="50" cy="44" rx="62" ry="9" fill="#000" opacity=".35" filter="url(#blur2)" /><path d="M14 36 Q50 -6 86 36" stroke="#1b1b1f" strokeWidth="8" fill="none" strokeLinecap="round" /><path d="M18 30 Q50 0 82 30" stroke="#3a3a42" strokeWidth="2" fill="none" /><ellipse cx="14" cy="38" rx="17" ry="9" fill="#26262c" /><ellipse cx="86" cy="38" rx="17" ry="9" fill="#26262c" /><ellipse cx="14" cy="36" rx="11" ry="5" fill="#ff8a7a" opacity=".75" /><ellipse cx="86" cy="36" rx="11" ry="5" fill="#ff8a7a" opacity=".75" /></g>
 
             {/* books on the desk + rubik's cube */}
             <ellipse cx="320" cy="668" rx="96" ry="10" fill="#000" opacity=".35" filter="url(#blur2)" />
