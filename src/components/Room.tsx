@@ -234,13 +234,14 @@ export function Room({ onEnter, onSkip }: { onEnter: () => void; onSkip: () => v
         rel="noopener"
         className={`absolute left-5 bottom-5 bg-[#f6efdf] text-[#2a1a10] text-[13px] font-semibold px-4 py-2.5 rounded shadow-lg hover:bg-white transition ${zoom ? 'opacity-0' : ''}`}
       >
-        In a hurry? See all my work on one page ↗
+        <span className="hidden sm:inline">In a hurry? See all my work on one page ↗</span>
+        <span className="sm:hidden">All my work ↗</span>
       </a>
       <button
         onClick={onSkip}
         className={`absolute right-5 bottom-5 border border-[#f6e6cc66] text-[#f6e6cc] text-[13px] px-3.5 py-2 rounded hover:bg-[#ffffff14] transition ${zoom ? 'opacity-0' : ''}`}
       >
-        Skip to portfolio ›
+        Skip<span className="hidden sm:inline"> to portfolio</span> ›
       </button>
     </div>
   )
