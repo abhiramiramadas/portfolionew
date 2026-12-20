@@ -43,7 +43,7 @@ type WindowState = {
 function generateInitialPositions() {
   const positions: Record<string, { x: number; y: number }> = {}
   const startX = 20
-  const startY = 20
+  const startY = 50 // below the scrolling banner
   const iconWidth = 110
   const iconHeight = 90
   const iconsPerColumn = 6
