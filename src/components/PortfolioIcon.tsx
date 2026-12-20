@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef } from 'react'
+import { screenBox } from '@/lib/screen'
 import Image from 'next/image'
 
 interface PortfolioIconProps {
@@ -45,11 +46,12 @@ export function PortfolioIcon({
     setIsDragging(true)
     
     const handleMouseMove = (moveEvent: MouseEvent) => {
-      const newX = moveEvent.clientX - dragOffset.current.x
-      const newY = moveEvent.clientY - dragOffset.current.y
+      const box = screenBox()
+      const newX = moveEvent.clientX - dragOffset.current.x - box.left
+      const newY = moveEvent.clientY - dragOffset.current.y - box.top
       
-      const boundedX = Math.max(0, Math.min(newX, window.innerWidth - 100))
-      const boundedY = Math.max(80, Math.min(newY, window.innerHeight - 150))
+      const boundedX = Math.max(0, Math.min(newX, box.width - 100))
+      const boundedY = Math.max(80, Math.min(newY, box.height - 150))
       
       setPosition({ x: boundedX, y: boundedY })
       onPositionChange?.(name, { x: boundedX, y: boundedY })

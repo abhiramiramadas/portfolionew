@@ -19,6 +19,7 @@ import {
   BlogContent,
 } from '@/components/WindowContents'
 import { ProjectsContent } from '@/components/Projects'
+import { Room } from '@/components/Room'
 
 const portfolioItems = [
   { name: 'Home', icon: '/img-1.png' },
@@ -84,6 +85,8 @@ export default function Home() {
   const [topZIndex, setTopZIndex] = useState(100)
   const [startMenuOpen, setStartMenuOpen] = useState(false)
   const [isBooting, setIsBooting] = useState(true)
+  const [stage, setStage] = useState<'room' | 'pc'>('room')
+  const [monitor, setMonitor] = useState(false)
   const [contextMenu, setContextMenu] = useState<{ x: number; y: number } | null>(null)
   
   // Window states
@@ -109,6 +112,14 @@ export default function Home() {
     return () => clearInterval(interval)
   }, [])
 
+  // Inside the monitor on big screens; full screen on phones and small windows.
+  useEffect(() => {
+    const fit = () => setMonitor(window.innerWidth >= 900 && window.innerHeight >= 560)
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [])
+
   const handlePositionChange = (name: string, position: { x: number; y: number }) => {
     setIconPositions((prev) => ({ ...prev, [name]: position }))
   }
@@ -128,7 +139,8 @@ export default function Home() {
     e.preventDefault()
     if ((e.target as HTMLElement).closest('.desktop-icon')) return
     if ((e.target as HTMLElement).closest('.xp-window')) return
-    setContextMenu({ x: e.clientX, y: e.clientY })
+    const box = document.getElementById('xp-screen')?.getBoundingClientRect()
+    setContextMenu({ x: e.clientX - (monitor && box ? box.left : 0), y: e.clientY - (monitor && box ? box.top : 0) })
     setStartMenuOpen(false)
   }
 
@@ -175,21 +187,20 @@ export default function Home() {
 
   const openWindows = portfolioItems.filter(item => windows[item.name]?.isOpen)
 
-  // Boot screen
-  if (isBooting) {
-    return (
-      <BootScreen
-        onComplete={() => {
-          try { sessionStorage.setItem('booted', '1') } catch {}
-          setIsBooting(false)
-        }}
-      />
-    )
+  if (stage === 'room') {
+    return <Room onEnter={() => setStage('pc')} onSkip={() => { try { sessionStorage.setItem('booted', '1') } catch {} ; setIsBooting(false); setStage('pc') }} />
   }
 
-  return (
+  const screenContent = isBooting ? (
+    <BootScreen
+      onComplete={() => {
+        try { sessionStorage.setItem('booted', '1') } catch {}
+        setIsBooting(false)
+      }}
+    />
+  ) : (
     <div
-      className="relative w-screen h-screen overflow-hidden flex flex-col"
+      className="relative w-full h-full overflow-hidden flex flex-col"
       onClick={handleDesktopClick}
       onContextMenu={handleContextMenu}
     >
@@ -516,5 +527,24 @@ export default function Home() {
         </div>
       </div>
     </div>
+  )
+
+  if (!monitor) {
+    return <div id="xp-screen" data-monitor="0" className="w-screen h-screen">{screenContent}</div>
+  }
+
+  return (
+    <>
+      <div className="monitor-room" />
+      <div className="monitor-bezel" />
+      <button className="bezel-btn left-10 bg-[#2a1a10] text-[#f6e6cc] hover:bg-[#3a2618]" onClick={() => setStage('room')}>‹ Back to room</button>
+      <a className="bezel-btn right-10 bg-[#f6efdf] text-[#2a1a10] hover:bg-white shadow" href="https://abhiramiramadas.github.io/view-source/projects/" target="_blank" rel="noopener">In a hurry? See all my work on one page ↗</a>
+      <div id="xp-screen" data-monitor="1" className="xp-screen">{screenContent}</div>
+      <div className="xp-glass" />
+      <div className="bezel-note bg-[#ffe27a] text-[#5a3a00] text-[13px]" style={{ right: 20, top: 140, transform: 'rotate(6deg)', width: 92 }}>double-click the icons ♡</div>
+      <div className="bezel-note bg-[#f8c9d4] text-[#6b2235] text-[12px]" style={{ left: 18, bottom: 120, transform: 'rotate(-5deg)', width: 96 }}>made in Trivandrum</div>
+      <span className="bezel-brand">ABHI</span>
+      <span className="bezel-led" />
+    </>
   )
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import { screenBox } from '@/lib/screen'
 import Image from 'next/image'
 
 interface WindowProps {
@@ -66,11 +67,12 @@ export function Window({
     setIsDragging(true)
 
     const handleMouseMove = (moveEvent: MouseEvent) => {
-      const newX = moveEvent.clientX - dragOffset.current.x
-      const newY = moveEvent.clientY - dragOffset.current.y
+      const box = screenBox()
+      const newX = moveEvent.clientX - dragOffset.current.x - box.left
+      const newY = moveEvent.clientY - dragOffset.current.y - box.top
       setPosition({
-        x: Math.max(0, Math.min(newX, window.innerWidth - 100)),
-        y: Math.max(0, Math.min(newY, window.innerHeight - 100)),
+        x: Math.max(0, Math.min(newX, box.width - 100)),
+        y: Math.max(0, Math.min(newY, box.height - 100)),
       })
     }
 
@@ -91,8 +93,9 @@ export function Window({
       setIsMaximized(false)
     } else {
       setPrevState({ position, size })
+      const box = screenBox()
       setPosition({ x: 0, y: 0 })
-      setSize({ width: window.innerWidth, height: window.innerHeight - 36 })
+      setSize({ width: box.width, height: box.height - 36 })
       setIsMaximized(true)
     }
   }

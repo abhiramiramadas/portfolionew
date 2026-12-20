@@ -353,3 +353,34 @@ button, a, [role="button"] {
 }
 .xp-btn:hover { box-shadow: inset 0 0 0 2px #f8b636; }
 .xp-btn-primary { box-shadow: inset 0 0 0 1px #94b8f0; font-weight: 600; }
+
+/* ---------- the room ---------- */
+@keyframes twinkle { 0%, 100% { opacity: 1 } 50% { opacity: .45 } }
+.twinkle { animation: twinkle 2.6s ease-in-out infinite; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(6px) } 40% { opacity: .4 } 100% { opacity: 0; transform: translateY(-14px) } }
+.steam { animation: steam 3.2s ease-in-out infinite; }
+@keyframes tail { 0%, 100% { transform: rotate(0deg) } 50% { transform: rotate(-12deg) } }
+.tail { transform-box: fill-box; transform-origin: 0% 100%; animation: tail 2.4s ease-in-out infinite; }
+@keyframes hint { 0%, 100% { opacity: .55 } 50% { opacity: 1 } }
+.room-hint { animation: hint 2.4s ease-in-out infinite; }
+
+/* ---------- the desktop inside the monitor ---------- */
+.monitor-room { position: fixed; inset: 0; background: radial-gradient(120% 90% at 50% 40%, #3a2418 0%, #140c08 70%); }
+.monitor-bezel {
+  position: fixed; inset: 14px 22px 18px; border-radius: 34px;
+  background: linear-gradient(180deg, #e9dfc6 0%, #d6caac 55%, #c2b593 100%);
+  box-shadow: 0 30px 80px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,255,255,.6), inset 0 -6px 14px rgba(0,0,0,.18);
+}
+.xp-screen {
+  position: fixed; top: 64px; left: 64px; right: 64px; bottom: 82px;
+  border-radius: 14px; overflow: hidden; transform: translateZ(0); background: #000;
+  box-shadow: 0 0 0 8px #8f856c, 0 0 0 10px #7a705a, inset 0 0 40px rgba(0,0,0,.35);
+  animation: screenOn .5s ease-out;
+}
+@keyframes screenOn { 0% { filter: brightness(3) saturate(0); transform: translateZ(0) scaleY(.02) } 60% { filter: brightness(1.6); transform: translateZ(0) scaleY(1) } 100% { filter: none } }
+.xp-glass { position: fixed; top: 64px; left: 64px; right: 64px; bottom: 82px; border-radius: 14px; pointer-events: none; z-index: 2;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.06) 0 1px, transparent 1px 3px), radial-gradient(120% 100% at 50% 50%, transparent 65%, rgba(0,0,0,.28) 100%); }
+.bezel-btn { position: fixed; top: 22px; z-index: 5; font-size: 13px; padding: 6px 12px; border-radius: 6px; font-weight: 600; }
+.bezel-brand { position: fixed; bottom: 34px; left: 50%; transform: translateX(-50%); font: 600 12px monospace; letter-spacing: .3em; color: #8a7c5e; z-index: 3; }
+.bezel-led { position: fixed; bottom: 38px; right: 96px; width: 9px; height: 9px; border-radius: 50%; background: #5cff7a; box-shadow: 0 0 8px #5cff7a; z-index: 3; }
+.bezel-note { position: fixed; z-index: 4; font-family: cursive; box-shadow: 0 4px 10px rgba(0,0,0,.25); padding: 10px 12px; line-height: 1.25; }
